@@ -1,6 +1,6 @@
 // 开源项目，未经作者同意，不得以抄袭/复制代码/修改源代码版权信息。
 // Copyright @ 2018-present xiejiahe. All rights reserved.
-// See https://github.com/xjh22222228/nav
+// See https://github.com/liuzi6612/nav
 
 import navConfig from '../../nav.config.json'
 import { internal } from 'src/store'
@@ -16,20 +16,21 @@ interface TemplateData {
 }
 
 export function compilerTemplate(str: string): string {
+  const { loginViewCount, userViewCount } = internal()
   const data: TemplateData = {
-    total: isLogin ? internal.loginViewCount : internal.userViewCount,
+    total: isLogin ? loginViewCount : userViewCount,
     hostname: window.location.hostname,
     year: new Date().getFullYear(),
   }
 
   return Object.entries(data).reduce(
     (result, [key, value]) => result.replaceAll(`\${${key}}`, String(value)),
-    str
+    str,
   )
 }
 
 const DARK_THEME = {
-  cssUrl: '//unpkg.com/ng-zorro-antd@19.1.0/ng-zorro-antd.dark.min.css',
+  cssUrl: navConfig.zorroDark,
   cssId: 'dark-css',
   classes: ['dark-container', 'dark'],
 } as const
@@ -53,8 +54,16 @@ export function removeDark(): void {
 }
 
 export function parseHtmlWithContent(node: HTMLElement, str: string) {
+  if (!str || !node) {
+    return
+  }
   if (str[0] === CODE_SYMBOL) {
     if (!node) return
+    const s = node.querySelectorAll('script')
+    s.forEach((script) => {
+      script.parentNode?.removeChild(script)
+    })
+
     const parser = new DOMParser()
     const doc = parser.parseFromString(str, 'text/html')
     const scripts = doc.querySelectorAll('script')
@@ -67,7 +76,7 @@ export function parseHtmlWithContent(node: HTMLElement, str: string) {
         newScript[attr.name] = attr.value
       }
       if (text) {
-        newScript.textContent = text
+        newScript.textContent = `{${text}}`
       }
       node.appendChild(newScript)
     })
@@ -75,6 +84,9 @@ export function parseHtmlWithContent(node: HTMLElement, str: string) {
 }
 
 export function parseLoadingWithContent(str: string): string {
+  if (!str) {
+    return ''
+  }
   if (str[0] !== '!') {
     return str
   }

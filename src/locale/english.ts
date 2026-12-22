@@ -1,6 +1,6 @@
 // 开源项目，未经作者同意，不得以抄袭/复制代码/修改源代码版权信息。
 // Copyright @ 2018-present xiejiahe. All rights reserved.
-// See https://github.com/xjh22222228/nav
+// See https://github.com/liuzi6612/nav
 import { isSelfDevelop } from 'src/utils/utils'
 
 const english: Record<string, any> = {
@@ -128,7 +128,7 @@ const english: Record<string, any> = {
   _about: 'About',
   _webInfo: 'Web info',
   _systemSet: 'Settings',
-  _searchEngines: 'Engines',
+  _searchEngines: 'Search',
   _userCollect: 'Collect',
   _bookmarkImport: 'Book Import',
   _bookmarkExport: 'Book Export',
@@ -162,7 +162,7 @@ const english: Record<string, any> = {
   _autoPlay: 'Auto play',
   _importBackup: 'Import backup',
   _importBackupTip:
-    'After importing, all current website data will be cleared and imported',
+    'After importing, all current data will be cleared and imported',
   _showLanguage: 'Display switch language',
   _showRate: 'Show rate',
   _showCopy: 'Display Card Copy',
@@ -174,8 +174,6 @@ const english: Record<string, any> = {
   _dragSort: 'Drag to sort',
   _checkWeb:
     'Last time, {count} website links were detected to be invalid. Please refer to the management website for details. If you need to check the status again, simply click Save to trigger the event.',
-  _buildTip:
-    'After modification, please save and wait for the build to complete. Leaving is invalid',
   _enableSEO: 'Enable SEO (loading slightly slower)',
   _allowUser: 'Allow users to submit',
   _collectMenuView: `Please refer to the user's inclusion menu for specific details`,
@@ -207,6 +205,7 @@ const english: Record<string, any> = {
   _spiderRule: 'Spider rule',
   _spiderIcon: 'Spider icon',
   _spiderDesc: 'Spider description',
+  _spiderImg: 'Spider Picture',
   _notSpider: 'Not updating',
   _spiderTitle: 'Spider title',
   _spiderAlways: 'Always update',
@@ -230,7 +229,7 @@ const english: Record<string, any> = {
   _docTitle: 'Document title',
   _importEnter: `Enter in browser <a href="chrome://bookmarks/" target="_blank">chrome://bookmarks/</a> Find the export bookmark, export the HTML file, click import below`,
   _buildSuccess: 'Build succeed',
-  _bindDomain: `Bind domain names, multiple separated by commas, without including protocols such as "example.com,xjh22222228.github.io"`,
+  _bindDomain: `Bind domain names, multiple separated by commas, without including protocols such as "example.com,liuzi6612.github.io"`,
   _clickExport: 'Click on me to export',
   _exportIcons: 'Simultaneously exporting website icons takes a long time',
   _errorIcons: 'The following icons cannot be processed properly:',
@@ -305,6 +304,46 @@ const english: Record<string, any> = {
   _searchRes: 'Search result',
   _class: 'Classify',
   _quote: 'Quote',
+  _poster: 'Poster',
+  _screenshot: 'Screenshot',
+  _imgPlaceholder: 'Applied to poster cards',
+  _urlNoRepeat: 'No duplicate links were found in this category',
+  _confInfo: 'Config info',
+  _submitNotice: 'Submit notice',
+  _password: 'Password',
+  _address: 'Address',
+  _apiPass: '讯飞大模型密钥',
+  _createWebKey: 'Press to create website',
+  _onlyDelItem: 'Only delete this item',
+  _news: 'News',
+  _baidu: 'Baidu',
+  _douyin: 'Douyin',
+  _bilibili: 'Bilibili',
+  _weibo: 'Weibo',
+  _juejin: 'Juejin',
+  _noNews: 'No news',
+  _52: '52Pojie',
+  _hongshu: 'Xiaohongshu',
+  _toutiao: 'Toutiao',
+  _douban: 'Douban',
+  _zhihu: 'Zhihu',
+  _zhihuDaily: 'Zhihu Daily',
+  _logoImg: 'Logo Picture',
+  _logoDarkImg: 'Logo Dark Picture',
+  _errLogo: 'The logo image cannot be accessed',
+  _logoMaxHeight: 'Max height',
+  _noPublic: 'No open',
+  _noUpdate: 'No updates available',
+  _updating: 'updating...',
+  _canNewVer:
+    'Is there a new version available? Refresh to update the application?',
+  _nowUpdate: 'Immediate Updating',
+  _later: 'Later',
+  _avaUpdate: 'Application updates available',
+  _updateFailed: 'UpdateFailed',
+  _carousel: 'Carousel',
+  _addHoliday: 'Select the festival to add',
+  _getHoliday: 'Get holiday',
 }
 
 export default english

@@ -1,6 +1,6 @@
 // 开源项目，未经作者同意，不得以抄袭/复制代码/修改源代码版权信息。
 // Copyright @ 2018-present xiejiahe. All rights reserved.
-// See https://github.com/xjh22222228/nav
+// See https://github.com/liuzi6612/nav
 
 import { Component, Input, ChangeDetectionStrategy } from '@angular/core'
 import { CommonModule } from '@angular/common'
@@ -28,7 +28,7 @@ export class FooterComponent {
 
   ngOnInit() {
     this.footerContent = compilerTemplate(
-      this.content || settings.footerContent
+      this.content || settings().footerContent,
     )
   }
 
@@ -40,10 +40,7 @@ export class FooterComponent {
   }
 
   handleApplyWeb() {
-    const { id } = queryString()
-    event.emit('CREATE_WEB', {
-      parentId: Number.parseInt(id as string),
-    })
+    event.emit('CREATE_WEB', {})
   }
 
   ngAfterViewInit() {

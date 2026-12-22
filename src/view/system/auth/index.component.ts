@@ -1,6 +1,6 @@
 // 开源项目，未经作者同意，不得以抄袭/复制代码/修改源代码版权信息。
 // Copyright @ 2018-present xiejiahe. All rights reserved.
-// See https://github.com/xjh22222228/nav
+// See https://github.com/liuzi6612/nav
 
 import { Component } from '@angular/core'
 import { FormsModule } from '@angular/forms'
@@ -27,7 +27,7 @@ import { NzSpinModule } from 'ng-zorro-antd/spin'
   styleUrls: ['./index.component.scss'],
 })
 export default class AuthComponent {
-  $t = $t
+  readonly $t = $t
   submitting: boolean = false
   isPermission = !!getAuthCode()
   authCode = ''
@@ -36,10 +36,12 @@ export default class AuthComponent {
   constructor(private message: NzMessageService) {}
 
   ngOnInit() {
-    this.getUserInfo()
+    if (this.isPermission) {
+      this.getUserInfo()
+    }
   }
 
-  async getUserInfo(params?: any) {
+  private async getUserInfo(params?: any) {
     this.submitting = true
     return getUserInfo(params)
       .then((res: any) => {

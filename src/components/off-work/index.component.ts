@@ -1,11 +1,12 @@
 // 开源项目，未经作者同意，不得以抄袭/复制代码/修改源代码版权信息。
 // Copyright @ 2018-present xiejiahe. All rights reserved.
-// See https://github.com/xjh22222228/nav
+// See https://github.com/liuzi6612/nav
 
 import { Component, Input } from '@angular/core'
 import { CommonModule } from '@angular/common'
-import { IComponentProps } from 'src/types'
+import type { IComponentItemProps } from 'src/types'
 import { $t } from 'src/locale'
+import { component } from 'src/store'
 
 @Component({
   standalone: true,
@@ -15,21 +16,18 @@ import { $t } from 'src/locale'
   styleUrls: ['./index.component.scss'],
 })
 export class OffWorkComponent {
-  @Input() data!: IComponentProps
+  @Input() data!: IComponentItemProps
 
+  readonly component = component()
+  private timer: any
   countdownStr = ''
   isRest = false
-  private timer: any
 
   constructor() {
     document.addEventListener(
       'visibilitychange',
-      this.visibilitychange.bind(this)
+      this.visibilitychange.bind(this),
     )
-  }
-
-  ngOnInit() {
-    this.init()
   }
 
   ngOnChanges() {
@@ -54,12 +52,12 @@ export class OffWorkComponent {
     if (this.data) {
       const now = new Date()
       const nowTime = now.getTime()
-      const startDate = new Date(this.data['startDate'])
+      const startDate = new Date(this.data['startDate'] as number)
       startDate.setFullYear(now.getFullYear())
       startDate.setMonth(now.getMonth())
       startDate.setDate(now.getDate())
       const startTime = startDate.getTime()
-      const date = new Date(this.data['date'])
+      const date = new Date(this.data['date'] as number)
       date.setFullYear(now.getFullYear())
       date.setMonth(now.getMonth())
       date.setDate(now.getDate())

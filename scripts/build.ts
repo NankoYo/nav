@@ -1,17 +1,27 @@
 // 开源项目，未经作者同意，不得以抄袭/复制代码/修改源代码版权信息。
 // Copyright @ 2018-present xiejia.he. All rights reserved.
-// See https://github.com/xjh22222228/nav
+// See https://github.com/liuzi6612/nav
 
 import fs from 'fs'
 import dayjs from 'dayjs'
 import utc from 'dayjs/plugin/utc.js'
 import timezone from 'dayjs/plugin/timezone.js'
-import { writeSEO, writeTemplate, spiderWeb, PATHS } from './utils'
-import { INavProps, ISettings } from '../src/types/index'
+import {
+  writeSEO,
+  writeTemplate,
+  spiderWebs,
+  PATHS,
+  getConfig,
+  fileWriteStream,
+  writePWA,
+} from './utils'
+import type { INavProps, ISettings } from '../src/types/index'
 
 dayjs.extend(utc)
 dayjs.extend(timezone)
 dayjs.tz.setDefault('Asia/Shanghai')
+
+const config = getConfig()
 
 const handleFileOperation = (operation: () => any): any => {
   try {
@@ -23,10 +33,10 @@ const handleFileOperation = (operation: () => any): any => {
 }
 
 const db: INavProps[] = handleFileOperation(() =>
-  JSON.parse(fs.readFileSync(PATHS.db, 'utf-8'))
+  JSON.parse(fs.readFileSync(PATHS.db, 'utf-8')),
 )
 const settings: ISettings = handleFileOperation(() =>
-  JSON.parse(fs.readFileSync(PATHS.settings, 'utf-8'))
+  JSON.parse(fs.readFileSync(PATHS.settings, 'utf-8')),
 )
 
 const seoTemplate = writeSEO(db, { settings })
@@ -37,17 +47,28 @@ const html = writeTemplate({
 })
 
 handleFileOperation(() => fs.writeFileSync(PATHS.html.write, html))
+handleFileOperation(() =>
+  writePWA(
+    {
+      ...settings,
+      pwaIcon: '',
+    },
+    PATHS.manifestPublic,
+  ),
+)
 
 let errorUrlCount = 0
 
-process.on('exit', () => {
+process.on('exit', async () => {
   settings.errorUrlCount = errorUrlCount
-  handleFileOperation(() => {
-    fs.writeFileSync(PATHS.settings, JSON.stringify(settings))
-    fs.writeFileSync(PATHS.db, JSON.stringify(db))
-  })
+  fs.writeFileSync(PATHS.settings, JSON.stringify(settings))
+  await fileWriteStream(PATHS.db, config.address ? [] : db)
+
+  if (config.address) {
+    await fileWriteStream(PATHS.serverdb, db)
+  }
   console.log('All success!')
 })
 
-const { errorUrlCount: count } = await spiderWeb(db, settings)
+const { errorUrlCount: count } = await spiderWebs(db, settings)
 errorUrlCount = count

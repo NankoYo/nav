@@ -1,10 +1,10 @@
 // 开源项目，未经作者同意，不得以抄袭/复制代码/修改源代码版权信息。
 // Copyright @ 2018-present xiejiahe. All rights reserved.
-// See https://github.com/xjh22222228/nav
+// See https://github.com/liuzi6612/nav
 
 import { Component, Input, ViewChild, ElementRef } from '@angular/core'
 import { CommonModule } from '@angular/common'
-import { ImageProps } from 'src/types'
+import type { ImageProps } from 'src/types'
 import { parseHtmlWithContent, parseLoadingWithContent } from 'src/utils/utils'
 import { SafeHtmlPipe } from 'src/pipe/safeHtml.pipe'
 import { CODE_SYMBOL } from 'src/constants/symbol'
@@ -19,6 +19,7 @@ import { CODE_SYMBOL } from 'src/constants/symbol'
 export class SwiperItemComponent {
   @Input() data: ImageProps = {} as ImageProps
   @Input() height!: number
+  @Input() fit?: string = 'cover'
   @ViewChild('root', { static: false }) root!: ElementRef
 
   isCode = false

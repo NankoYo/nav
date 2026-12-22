@@ -1,44 +1,68 @@
 // 开源项目，未经作者同意，不得以抄袭/复制代码/修改源代码版权信息。
 // Copyright @ 2018-present xiejiahe. All rights reserved.
-// See https://github.com/xjh22222228/nav
+// See https://github.com/liuzi6612/nav
 import localforage from 'localforage'
 import { STORAGE_KEY_MAP } from 'src/constants'
-import { ActionType, ISettings } from 'src/types'
+import { ActionType } from 'src/types'
+import type { ISettings } from 'src/types'
 
 export function getToken() {
-  return globalThis.localStorage?.getItem(STORAGE_KEY_MAP.token) || ''
+  return globalThis.localStorage?.getItem(STORAGE_KEY_MAP.TOKEN) || ''
 }
 
 export function getAuthCode() {
-  return globalThis.localStorage.getItem(STORAGE_KEY_MAP.authCode) || ''
+  return globalThis.localStorage.getItem(STORAGE_KEY_MAP.AUTH_CODE) || ''
 }
 
 export function removeAuthCode() {
-  return globalThis.localStorage.removeItem(STORAGE_KEY_MAP.authCode)
+  return globalThis.localStorage.removeItem(STORAGE_KEY_MAP.AUTH_CODE)
 }
 
 export function setAuthCode(c: string) {
-  return globalThis.localStorage.setItem(STORAGE_KEY_MAP.authCode, c.trim())
+  return globalThis.localStorage.setItem(STORAGE_KEY_MAP.AUTH_CODE, c.trim())
 }
 
 export function setToken(token: string) {
-  return globalThis.localStorage.setItem(STORAGE_KEY_MAP.token, token)
+  return globalThis.localStorage.setItem(STORAGE_KEY_MAP.TOKEN, token)
 }
 
 export function removeToken() {
-  return globalThis.localStorage.removeItem(STORAGE_KEY_MAP.token)
+  return globalThis.localStorage.removeItem(STORAGE_KEY_MAP.TOKEN)
+}
+
+export function getImageToken() {
+  return globalThis.localStorage?.getItem(STORAGE_KEY_MAP.IMAGE_TOKEN) || ''
+}
+
+export function setImageToken(token: string) {
+  return globalThis.localStorage.setItem(STORAGE_KEY_MAP.IMAGE_TOKEN, token)
 }
 
 export function removeWebsite() {
-  return localforage.removeItem(STORAGE_KEY_MAP.website)
+  return localforage.removeItem(STORAGE_KEY_MAP.WEBSITE)
 }
 
 export function userLogout() {
-  const code = getAuthCode()
+  const removeKeys = [
+    STORAGE_KEY_MAP.TOKEN,
+    STORAGE_KEY_MAP.IMAGE_TOKEN,
+    STORAGE_KEY_MAP.WEBSITE,
+  ]
   localforage.clear()
-  globalThis.localStorage.clear()
-  globalThis.sessionStorage.clear()
-  setAuthCode(code)
+  Array.from({ length: globalThis.localStorage.length }, (_, i) => {
+    return globalThis.localStorage.key(i)
+  }).forEach((key) => {
+    if (key && removeKeys.includes(key)) {
+      globalThis.localStorage.removeItem(key)
+    }
+  })
+  Array.from({ length: globalThis.sessionStorage.length }, (_, i) => {
+    return globalThis.sessionStorage.key(i)
+  }).forEach((key) => {
+    if (key && removeKeys.includes(key)) {
+      globalThis.sessionStorage.removeItem(key)
+    }
+  })
 }
 
 export const isLogin: boolean = !!getToken()

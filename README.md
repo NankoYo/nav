@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://nav3.cn/?g">
-    <img src="https://gcore.jsdelivr.net/gh/xjh22222228/public@gh-pages/nav/logo.svg" width="130" />
+    <img src="https://gcore.jsdelivr.net/gh/liuzi6612/public@gh-pages/nav/logo.svg" width="130" />
   </a>
   <br />
   <b>发现导航</b>
@@ -8,10 +8,10 @@
   <p align="center">内置收录多达 800+ 优质网站， 助您工作、学习和生活</p>
   <p align="center">
     <a href="README_EN.md"><img alt="english" src="https://img.shields.io/static/v1.svg?label=&message=English&style=flat-square&color=ff5000"></a>
-    <img src="https://img.shields.io/github/v/release/xjh22222228/nav" />
-    <a href="https://github.com/xjh22222228/nav/stargazers"><img src="https://img.shields.io/github/stars/xjh22222228/nav" alt="Stars"/></a>
+    <img src="https://img.shields.io/github/v/release/liuzi6612/nav" />
+    <a href="https://github.com/liuzi6612/nav/stargazers"><img src="https://img.shields.io/github/stars/liuzi6612/nav" alt="Stars"/></a>
     <img alt="Angular" src="https://img.shields.io/static/v1.svg?label=&message=Angular&style=flat-square&color=C82B38">
-    <img src="https://img.shields.io/github/license/xjh22222228/nav" />
+    <img src="https://img.shields.io/github/license/liuzi6612/nav" />
   </p>
 </p>
 
@@ -19,29 +19,34 @@
   <source
     media="(prefers-color-scheme: dark)"
     srcset="
-      https://api.star-history.com/svg?repos=xjh22222228/nav&type=Date&theme=dark
+      https://api.star-history.com/svg?repos=liuzi6612/nav&type=Date&theme=dark
     "
   />
   <source
     media="(prefers-color-scheme: light)"
     srcset="
-      https://api.star-history.com/svg?repos=xjh22222228/nav&type=Date
+      https://api.star-history.com/svg?repos=liuzi6612/nav&type=Date
     "
   />
   <img
     alt="Star History Chart"
-    src="https://api.star-history.com/svg?repos=xjh22222228/nav&type=Date"
+    src="https://api.star-history.com/svg?repos=liuzi6612/nav&type=Date"
   />
 </picture>
 
+## 设计理念
+
+无数据库、无服务器、零成本一键部署、开箱即用，但又可以像数据库那样操纵数据和保存。
+
+好用、简单、强大。
+
+[谁在使用？](https://official.nav3.cn/?id=3)
+
 ## 特性
-
-三不需：`无需数据库`、`无需服务器`、`无需成本`
-
-`发现导航` 的理念就是做一款无需依赖后端服务既简单又方便，没有繁杂的配置和数据库等配置概念, 做到开箱即用。
 
 - 🍰 内置 `800+` 优质网站
 - 🍰 支持 [码云 Gitee](https://gitee.com/xiejiahe/nav)
+- 🍰 支持 [GitLab](https://gitlab.com/liuzi6612/nav)
 - 🍰 支持从浏览器书签导入
 - 🍰 支持将数据导出到浏览器书签
 - 🍰 支持 AI 翻译
@@ -60,6 +65,7 @@
 - 🍰 支持多种搜索查询
 - 🍰 支持自定义引擎搜索
 - 🍰 支持卡片广告展示
+- 🍰 支持 PWA 应用
 - 🍰 多款高颜值主题切换
 - 🍰 强大的响应式系统
 - 🍰 多种 Loading 加载动画
@@ -71,7 +77,7 @@
 
 - [https://nav3.cn](https://nav3.cn)
 
-![Preview](https://gcore.jsdelivr.net/gh/xjh22222228/public@gh-pages/nav/preview.gif)
+![Preview](https://gcore.jsdelivr.net/gh/liuzi6612/public@gh-pages/nav/preview.gif)
 
 ## 可以干嘛
 
@@ -87,15 +93,15 @@
 
 1、右上角点击 `Fork` 当前项目。
 
-2、[https://github.com/settings/tokens/new](https://github.com/settings/tokens/new) 申请 `token`, 勾选相应的权限, 如果不懂就全部选中，复制并保存 Token；[Gitee 申请点这里](https://gitee.com/profile/personal_access_tokens/new)
+2、[https://github.com/settings/tokens/new](https://github.com/settings/tokens/new) 申请 `token`, 勾选读写权限, 复制并保存 Token。
 
-3、https://github.com/你的用户名/nav/settings/secrets/actions/new 添加申请的 token， name 填写 `TOKEN` 大写。
+3、打开 https://github.com/你的用户名/nav/actions 检查是否已开启 action 自动部署
 
-4、打开 https://github.com/你的用户名/nav/actions 开启 action 自动部署
+4、修改项目根目录配置文件 [nav.config.yaml](nav.config.yaml) 只需要修改仓库地址 `gitRepoUrl` 字段
 
-5、修改项目根目录配置文件 [nav.config.yaml](nav.config.yaml) 只需要修改仓库地址 `gitRepoUrl` 字段
+5、打开 https://你的用户名.github.io/nav 就能看到一个非常强大的导航网站了。
 
-6、打开 https://你的用户名.github.io/nav 就能看到一个非常强大的导航网站了。
+如果打开 404，请打开 https://github.com/你的用户名/nav/settings/pages 检查分支是否是 **gh-pages**。
 
 #### Netlify 推荐(免费)
 
@@ -107,6 +113,10 @@
 
 [https://github.com/apps/vercel](https://github.com/apps/vercel)
 
+#### Cloudflare pages 推荐(免费)
+
+[https://www.cloudflare.com/zh-cn](https://www.cloudflare.com/zh-cn)
+
 ## 配置说明
 
 只需要修改根目录 `nav.config.yaml` 以下相关字段
@@ -114,12 +124,12 @@
 | --------------------------------------------- | -------- |--- |--- |
 |√ | | gitRepoUrl | 填写您的仓库地址 |
 |√ | | branch | 部署分支 |
+|√ | | imageRepoUrl | 图片仓库, 默认主仓库 `https://github.com/liuzi6612/image?branch=main` |
 |√ | √| hashMode | 路由是否 Hash 模式, 如果是部署在 `github pages` 务必设为 true |
+|√ | √| email | 用户提交收录通知 |
 | | √| password | 自有部署登录密码，`Fork` 用户无需填写 |
 | | √| address | 自有部署, 一旦填写认为你是自有部署 |
-|√| √| email | 用户提交收录通知 |
 | | √| mailConfig | 自有部署，用户收录通知邮箱配置 |
-|√ | | imageRepoUrl | 图片仓库, 默认主仓库 `https://github.com/xjh22222228/image?branch=main` |
 
 ## 后台
 
@@ -127,19 +137,11 @@
 
 ## 升级
 
-#### 自动
-
-仅限于 `Fork` 用户
-
-[点这里安装 Pull](https://github.com/apps/pull) ， 只要有升级会自动给你的仓库提交 `Pull Requests` 点击合并即可。
-
-#### 手动
-
 将你的仓库克隆下来执行以下命令
 
 ```bash
 git pull
-git remote add upstream https://gitee.com/xiejiahe/nav.git
+git remote add upstream https://github.com/liuzi6612/nav.git
 git fetch upstream main
 git merge upstream/main --allow-unrelated-histories --no-edit
 git push
@@ -154,7 +156,7 @@ npm run update
 
 您可以请作者喝杯咖啡，继续战斗下去
 
-<img src="https://gcore.jsdelivr.net/gh/xjh22222228/public@gh-pages/img/32.png" width="600">
+<img src="https://gcore.jsdelivr.net/gh/liuzi6612/public@gh-pages/img/32.png" width="600">
 
 ## LICENSE
 

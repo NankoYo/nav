@@ -1,23 +1,25 @@
 // 开源项目，未经作者同意，不得以抄袭/复制代码/修改源代码版权信息。
 // Copyright @ 2018-present xiejiahe. All rights reserved.
-// See https://github.com/xjh22222228/nav
+// See https://github.com/liuzi6612/nav
 
 import { Component, Input, ViewChild, ElementRef } from '@angular/core'
 import { FormsModule } from '@angular/forms'
 import { CommonModule } from '@angular/common'
 import { isLogin, getPermissions } from 'src/utils/user'
-import { copyText, getTextContent } from 'src/utils'
+import { copyText, getTextContent, randomColor, randomInt } from 'src/utils'
 import { parseHtmlWithContent, parseLoadingWithContent } from 'src/utils/utils'
-import { setWebsiteList } from 'src/utils/web'
-import { INavProps, IWebProps, ICardType, ActionType } from 'src/types'
+import { setNavs } from 'src/utils/web'
+import type { IWebProps, ICardType } from 'src/types'
+import { ActionType } from 'src/types'
+import { SearchType } from 'src/components/search/types'
 import { $t, isZhCN } from 'src/locale'
-import { settings, websiteList } from 'src/store'
+import { settings, navs } from 'src/store'
 import { JumpService } from 'src/services/jump'
 import { NzRateModule } from 'ng-zorro-antd/rate'
 import { LogoComponent } from 'src/components/logo/logo.component'
 import { NzButtonModule } from 'ng-zorro-antd/button'
 import { TagListComponent } from 'src/components/tag-list/index.component'
-import { NzToolTipModule } from 'ng-zorro-antd/tooltip'
+import { NzTooltipModule } from 'ng-zorro-antd/tooltip'
 import { NzIconModule } from 'ng-zorro-antd/icon'
 import { NzPopconfirmModule } from 'ng-zorro-antd/popconfirm'
 import { SafeHtmlPipe } from 'src/pipe/safeHtml.pipe'
@@ -25,6 +27,7 @@ import { saveUserCollect } from 'src/api'
 import { NzMessageService } from 'ng-zorro-antd/message'
 import { CommonService } from 'src/services/common'
 import { CODE_SYMBOL } from 'src/constants/symbol'
+import { BreadcrumbComponent } from 'src/components/breadcrumb/index.component'
 import event from 'src/utils/mitt'
 
 @Component({
@@ -36,10 +39,11 @@ import event from 'src/utils/mitt'
     LogoComponent,
     NzButtonModule,
     TagListComponent,
-    NzToolTipModule,
+    NzTooltipModule,
     NzIconModule,
     NzPopconfirmModule,
     SafeHtmlPipe,
+    BreadcrumbComponent,
   ],
   selector: 'app-card',
   templateUrl: './index.component.html',
@@ -47,50 +51,64 @@ import event from 'src/utils/mitt'
 })
 export class CardComponent {
   @Input() dataSource!: IWebProps
-  @Input() cardStyle: ICardType = 'standard'
+  @Input() cardStyle!: ICardType
+  @Input() iconSize = 60
   @ViewChild('root', { static: false }) root!: ElementRef
 
   readonly $t = $t
-  readonly settings = settings
-  readonly websiteList: INavProps[] = websiteList
+  readonly settings = settings()
   readonly isLogin = isLogin
-  readonly permissions = getPermissions(settings)
+  readonly permissions = getPermissions(settings())
   copyUrlDone = false
   copyPathDone = false
   description = ''
   isCode = false
+  isError = false
+  backgroundColor = ''
 
   constructor(
     public commonService: CommonService,
     public readonly jumpService: JumpService,
-    private message: NzMessageService
+    private message: NzMessageService,
   ) {}
 
   ngOnInit() {
     this.isCode = this.dataSource.desc?.[0] === CODE_SYMBOL
     this.description = parseLoadingWithContent(this.dataSource.desc)
+    if (this.cardStyle === 'poster') {
+      this.generateColor()
+    }
   }
 
   ngAfterViewInit() {
     this.parseDescription()
   }
 
+  private generateColor() {
+    this.backgroundColor = `linear-gradient(${randomInt(
+      360,
+    )}deg, ${randomColor()} 0%, ${randomColor()} 100%)`
+  }
+
   private parseDescription() {
     parseHtmlWithContent(this.root?.nativeElement, this.dataSource.desc)
   }
 
-  async copyUrl(e: Event, type: 1 | 2): Promise<void> {
-    const { name, url } = this.dataSource
-    const { origin, hash, pathname } = window.location
-    const pathUrl = `${origin}${pathname}${hash}?q=${name}&url=${encodeURIComponent(
-      url
-    )}`
-    const isDone = await copyText(e, type === 1 ? pathUrl : url)
-
-    if (type === 1) {
-      this.copyPathDone = isDone
-    } else {
-      this.copyUrlDone = isDone
+  async copyUrl(type: 1 | 2): Promise<void> {
+    const { id, url } = this.dataSource
+    let { href } = window.location
+    href = href.split('?')[0]
+    if (!href.endsWith('/')) {
+      href = href + '/'
+    }
+    const pathUrl = `${href}?q=${id}&type=${SearchType.Id}`
+    const isDone = await copyText(type === 1 ? pathUrl : url)
+    if (isDone) {
+      if (type === 1) {
+        this.copyPathDone = isDone
+      } else {
+        this.copyUrlDone = isDone
+      }
     }
   }
 
@@ -107,7 +125,7 @@ export class CardComponent {
 
   onRateChange(rate: number): void {
     this.dataSource.rate = rate
-    setWebsiteList(this.websiteList)
+    setNavs(navs())
   }
 
   async confirmDel(): Promise<void> {
@@ -117,7 +135,10 @@ export class CardComponent {
       desc: getTextContent(this.dataSource.desc),
     }
     if (isLogin) {
-      this.commonService.deleteWebByIds([params.id], params)
+      event.emit('DELETE_MODAL', {
+        ids: [params.id],
+        data: params,
+      })
     } else {
       event.emit('MODAL', {
         nzTitle: $t('_confirmDel'),
@@ -148,6 +169,9 @@ export class CardComponent {
   }
 
   get getRate(): string {
+    if (this.cardStyle !== 'column') {
+      return ''
+    }
     const rate = Number(this.dataSource.rate ?? 0)
     return rate > 0 ? `${rate.toFixed(1)}${isZhCN() ? '分' : ''}` : ''
   }
