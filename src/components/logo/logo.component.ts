@@ -23,10 +23,6 @@ export class LogoComponent {
   firstLetter: string = ''
   isError: boolean = false
 
-  backgroundColor: string = '#1890ff'
-  firstLetter: string = ''
-  isError: boolean = false
-
   constructor() {}
 
   ngOnInit() {

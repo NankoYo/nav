@@ -24,6 +24,9 @@ export class HolidayComponent {
   readonly component = component()
   readonly $t = $t
 
+  readonly component = component()
+  readonly $t = $t
+
   constructor() {}
 
   ngOnChanges() {

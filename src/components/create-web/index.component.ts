@@ -410,62 +410,6 @@ export class CreateWebComponent {
     } catch {}
   }
 
-  onSelectChange(idx: number) {
-    this.inputs.forEach((item, index) => {
-      if (idx === index) {
-        item.nativeElement.focus()
-      }
-    })
-  }
-
-  handleTranslate(key = 'desc') {
-    this.translating = true
-    getTranslate({
-      content: key === 'desc' ? this.desc : this.title,
-    })
-      .then((res) => {
-        this.validateForm.get(key)!.setValue(res.data.content || '')
-      })
-      .finally(() => {
-        this.translating = false
-      })
-  }
-
-  checkRepeat() {
-    try {
-      const { url } = this.validateForm.value
-      const { oneIndex, twoIndex, threeIndex } = getClassById(this.parentId)
-      const w = websiteList[oneIndex].nav[twoIndex].nav[threeIndex].nav
-      const repeatData = w.find((item) => {
-        if (item.url === url) {
-          return true
-        }
-        try {
-          const domain = new URL(item.url).host
-          const domain2 = new URL(url).host
-          return domain === domain2
-        } catch {
-          return false
-        }
-      })
-      if (repeatData) {
-        this.notification.error(
-          $t('_repeatTip'),
-          `
-          ID: ${repeatData.id}；
-          ${$t('_title')}: ${repeatData.name}；
-          URL: ${repeatData.url}
-          `,
-          {
-            nzDuration: 10000,
-          }
-        )
-      } else {
-        this.message.success('OK')
-      }
-    } catch {}
-  }
-
   async handleOk() {
     for (const i in this.validateForm.controls) {
       this.validateForm.controls[i].markAsDirty()
