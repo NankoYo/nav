@@ -226,18 +226,6 @@ export interface IClassProps {
   ownVisible?: boolean
 }
 
-export interface ImageProps {
-  url: string
-  src: string
-}
-
-export interface IClassProps {
-  id: number
-  title: string
-  icon: string
-  ownVisible?: boolean
-}
-
 export interface ISettings {
   favicon: string
   language: 'zh-CN' | 'en'
